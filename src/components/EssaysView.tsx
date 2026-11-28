@@ -33,18 +33,18 @@ export default function EssaysView({ selectedChapter }: EssaysViewProps) {
       setCopiedId(essay.id);
       setTimeout(() => setCopiedId(null), 2000);
     } catch {
-      // Clipboard API unavailable in restricted context
+      // Clipboard API unavailable
     }
   };
 
   return (
     <div className="space-y-5">
-      <section className="glass-panel rounded-2xl border border-slate-800/80 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section className="glass-panel rounded-2xl border border-sky-200/90 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="text-xs font-bold text-rose-400 tabular-nums">
+          <div className="text-xs font-extrabold text-sky-700 tabular-nums">
             الأسئلة المقالية القوية والمتوقعة للدراسات العليا • {items.length} أسئلة نموذجية
           </div>
-          <h2 className="text-xl font-extrabold text-slate-50 mt-1">
+          <h2 className="text-xl font-black text-slate-900 mt-1">
             {showAllChapters
               ? 'بنك الأسئلة المقالية الشامل (30 سؤالاً قوياً — 5 لكل فصل)'
               : `الفصل ${selectedChapter.number}: 5 أسئلة مقالية محورية بإجاباتها النموذجية`}
@@ -55,7 +55,7 @@ export default function EssaysView({ selectedChapter }: EssaysViewProps) {
           <button
             type="button"
             onClick={() => setShowAllChapters((prev) => !prev)}
-            className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-200 hover:border-[#C5A572] transition"
+            className="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-sky-200 text-slate-700 hover:border-sky-400 transition"
           >
             {showAllChapters ? 'الفصل الحالي فقط (5)' : 'جميع الفصول (30)'}
           </button>
@@ -65,7 +65,7 @@ export default function EssaysView({ selectedChapter }: EssaysViewProps) {
               setExpandAll((prev) => !prev);
               setOpenMap({});
             }}
-            className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#8B0000]/25 border border-[#DC143C]/40 text-rose-200 hover:bg-[#8B0000]/40 transition"
+            className="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-600 hover:bg-sky-700 text-white transition"
           >
             {expandAll ? 'إخفاء الإجابات للمراجعة' : 'إظهار جميع الإجابات النموذجية'}
           </button>
@@ -78,24 +78,24 @@ export default function EssaysView({ selectedChapter }: EssaysViewProps) {
           return (
             <article
               key={essay.id}
-              className="glass-panel rounded-2xl border border-slate-800/80 p-5 md:p-6 space-y-4"
+              className="glass-panel rounded-2xl border border-sky-200/90 p-5 md:p-6 space-y-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#8B0000]/30 border border-[#DC143C]/40 text-rose-200 text-xs font-extrabold tabular-nums">
-                    <PenTool className="w-3.5 h-3.5" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-100 border border-sky-200 text-sky-900 text-xs font-black tabular-nums">
+                    <PenTool className="w-3.5 h-3.5 text-sky-700" />
                     مقالي #{idx + 1}
                   </span>
                   {showAllChapters && (
-                    <span className="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 text-[11px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">
                       الفصل {chapterNumber}
                     </span>
                   )}
-                  <span className="px-2.5 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[#DFC293] text-[11px] font-bold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-bold">
                     {essay.difficulty}
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#C5A572]/15 border border-[#C5A572]/40 text-[#DFC293] text-[11px] font-bold">
-                    <Flame className="w-3 h-3" />
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold">
+                    <Flame className="w-3 h-3 text-amber-600" />
                     {essay.expectedImportance}
                   </span>
                 </div>
@@ -104,23 +104,23 @@ export default function EssaysView({ selectedChapter }: EssaysViewProps) {
                   <button
                     type="button"
                     onClick={() => handleCopy(essay)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300 hover:text-white transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-slate-700 hover:border-sky-400 transition"
                     title="نسخ السؤال والإجابة النموذجية"
                   >
                     {copiedId === essay.id ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#00A86B]" /> تم النسخ
+                        <Check className="w-3.5 h-3.5 text-emerald-600" /> تم النسخ
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" /> نسخ
+                        <Copy className="w-3.5 h-3.5 text-sky-600" /> نسخ
                       </>
                     )}
                   </button>
                   <button
                     type="button"
                     onClick={() => setOpenMap((prev) => ({ ...prev, [essay.id]: !open }))}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#00A86B] hover:text-emerald-300 transition"
+                    className="inline-flex items-center gap-1 text-xs font-extrabold text-sky-700 hover:text-sky-900 transition"
                   >
                     <span>{open ? 'طي الإجابة' : 'عرض الإجابة النموذجية'}</span>
                     {open ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -128,39 +128,39 @@ export default function EssaysView({ selectedChapter }: EssaysViewProps) {
                 </div>
               </div>
 
-              <h3 className="text-base md:text-lg font-extrabold text-slate-50 leading-relaxed">
+              <h3 className="text-base md:text-lg font-black text-slate-900 leading-relaxed">
                 {essay.question}
               </h3>
 
               {open && (
-                <div className="space-y-4 pt-2 border-t border-slate-800">
-                  <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-1">
-                    <div className="text-xs font-extrabold text-[#00A86B]">أولاً: المدخل والتمهيد الأكاديمي</div>
-                    <p className="text-sm text-slate-200 leading-relaxed">{essay.modelAnswerIntro}</p>
+                <div className="space-y-4 pt-2 border-t border-sky-100">
+                  <div className="rounded-xl bg-sky-50/75 border border-sky-200 p-4 space-y-1">
+                    <div className="text-xs font-black text-sky-800">أولاً: المدخل والتمهيد الأكاديمي</div>
+                    <p className="text-sm text-slate-800 leading-relaxed">{essay.modelAnswerIntro}</p>
                   </div>
 
                   <div className="space-y-3">
-                    <div className="text-xs font-extrabold text-[#DFC293]">ثانياً: محاور التحليل والإجابة النموذجية</div>
+                    <div className="text-xs font-black text-sky-900">ثانياً: محاور التحليل والإجابة النموذجية</div>
                     {essay.keyPoints.map((kp, kIdx) => (
                       <div
                         key={kIdx}
-                        className="rounded-xl bg-slate-950/85 border border-slate-800/90 p-4 space-y-1.5"
+                        className="rounded-xl bg-white border border-sky-200/80 p-4 space-y-1.5"
                       >
-                        <h4 className="text-sm font-extrabold text-slate-100">{kp.heading}</h4>
-                        <p className="text-sm text-slate-300 leading-relaxed">{kp.detail}</p>
+                        <h4 className="text-sm font-black text-sky-950">{kp.heading}</h4>
+                        <p className="text-sm text-slate-700 leading-relaxed">{kp.detail}</p>
                       </div>
                     ))}
                   </div>
 
-                  <div className="rounded-xl bg-[#006747]/15 border border-[#00A86B]/30 p-4 space-y-1">
-                    <div className="text-xs font-extrabold text-[#00A86B]">ثالثاً: الخلاصة الاستنتاجية</div>
-                    <p className="text-sm text-slate-100 leading-relaxed">{essay.conclusion}</p>
+                  <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-1">
+                    <div className="text-xs font-black text-emerald-800">ثالثاً: الخلاصة الاستنتاجية</div>
+                    <p className="text-sm text-emerald-950 leading-relaxed">{essay.conclusion}</p>
                   </div>
 
-                  <div className="rounded-xl bg-[#C5A572]/10 border border-[#C5A572]/35 p-3.5 flex items-start gap-2.5">
-                    <Award className="w-5 h-5 text-[#DFC293] shrink-0 mt-0.5" />
-                    <div className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                      <strong className="text-[#DFC293] ml-1">نصيحة للحصول على الدرجة الكاملة:</strong>
+                  <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-start gap-2.5">
+                    <Award className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                    <div className="text-xs sm:text-sm text-slate-900 leading-relaxed">
+                      <strong className="text-amber-900 ml-1">نصيحة للحصول على الدرجة الكاملة:</strong>
                       {essay.examTips}
                     </div>
                   </div>

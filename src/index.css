@@ -9,8 +9,9 @@
   }
 
   body {
-    background-color: #080d1a;
-    color: #f1f5f9;
+    background: linear-gradient(160deg, #ebf4ff 0%, #f5faff 48%, #e4f0fd 100%);
+    background-attachment: fixed;
+    color: #0f172a;
     overflow-x: hidden;
   }
 }
@@ -21,42 +22,50 @@
   }
 
   .glass-panel {
-    background: rgba(15, 23, 42, 0.75);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 6px 24px rgba(2, 132, 199, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
   }
 
-  .glass-panel-light {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+  .glow-sky {
+    box-shadow: 0 8px 28px rgba(2, 132, 199, 0.16);
   }
 
   .glow-heritage {
-    box-shadow: 0 0 28px rgba(0, 168, 107, 0.18);
+    box-shadow: 0 8px 26px rgba(2, 132, 199, 0.14);
   }
 
   .glow-sovereign {
-    box-shadow: 0 0 28px rgba(197, 165, 114, 0.2);
-  }
-
-  .glow-crimson {
-    box-shadow: 0 0 28px rgba(220, 20, 60, 0.18);
+    box-shadow: 0 8px 26px rgba(14, 165, 233, 0.16);
   }
 }
 
-/* Custom sleek scrollbar */
+/* Official Light Blue Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #e0f2fe;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #7dd3fc;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #0284c7;
+}
+
+/* Clean Official A4 Print Styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .exam-paper-sheet {
+    box-shadow: none !important;
+    border: 1px solid #1e293b !important;
+    padding: 12px !important;
+  }
 }
